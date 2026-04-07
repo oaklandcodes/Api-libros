@@ -1,0 +1,24 @@
+import cors from "cors";
+import express from "express";
+import morgan from "morgan";
+import bookRoutes from "./routes/book.routes";
+import { errorMiddleware } from "./middlewares/error.middleware";
+
+const app = express();
+
+//middlewares basicos
+app.use(cors());
+app.use(express.json());
+app.use(morgan("dev"));
+
+// Health check
+app.get("/ping", (_req, res) => {
+  return res.status(200).send("pong");
+});
+
+app.use("/books", bookRoutes);
+
+app.use(errorMiddleware);
+
+
+export default app;
