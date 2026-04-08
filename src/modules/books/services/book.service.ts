@@ -1,4 +1,4 @@
-import { createBookSchema, CreateBookDTO, Book, updateBookSchema, UpdateBookDTO } from "../models/book.model";
+import { createBookSchema, CreateBookDTO, Book, updateBookSchema, UpdateBookDTO } from "../../../models/book.model";
 import { BookFilters, IBookRepository } from "../repositories/book.repository";
 
 export class BookService {

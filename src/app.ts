@@ -1,7 +1,8 @@
 import cors from "cors";
 import express from "express";
 import morgan from "morgan";
-import bookRoutes from "./routes/book.routes";
+import bookRoutes from "./modules/books/routes/book.routes";
+import memoryBookRoutes from "./modules/books/routes/book.memory.routes";
 import { errorMiddleware } from "./middlewares/error.middleware";
 
 const app = express();
@@ -17,6 +18,7 @@ app.get("/ping", (_req, res) => {
 });
 
 app.use("/books", bookRoutes);
+app.use("/books-memory", memoryBookRoutes);
 
 app.use(errorMiddleware);
 

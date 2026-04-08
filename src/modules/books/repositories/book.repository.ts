@@ -1,4 +1,4 @@
-import { Book, CreateBookDTO, UpdateBookDTO } from "../models/book.model";
+import { Book, CreateBookDTO, UpdateBookDTO } from "../../../models/book.model";
 
 export type BookFilters = {
   search?: string;

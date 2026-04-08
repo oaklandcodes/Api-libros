@@ -1,8 +1,8 @@
 import { randomUUID } from "crypto";
 
-import { Book, CreateBookDTO, UpdateBookDTO } from "../models/book.model";
+import { Book, CreateBookDTO, UpdateBookDTO } from "../../../models/book.model";
 import { BookFilters, IBookRepository } from "./book.repository";
-import { NotFoundError } from "../errors/not-found.error";
+import { NotFoundError } from "../../../errors/not-found.error";
 
 export class MemoryBookRepository implements IBookRepository {
 	private readonly books: Book[] = [];

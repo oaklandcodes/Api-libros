@@ -10,11 +10,8 @@ const bookController = new BookController(bookService);
 
 const router = Router();
 
-// Rutas de la coleccion /books
 router.get("/", bookController.getAll);
 router.post("/", bookController.createBook);
-
-// Ruta de un libro especifico /books/:id
 router.get("/:id", bookController.getBookById);
 router.patch("/:id", bookController.updateBook);
 router.delete("/:id", bookController.deleteBook);
