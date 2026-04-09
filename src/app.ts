@@ -6,6 +6,8 @@ import bookRoutes from "./modules/books/routes/book.routes";
 import memoryBookRoutes from "./modules/books/routes/book.memory.routes";
 import shelfRoutes from "./modules/shelf/routes/shelf.routes";
 import { errorMiddleware } from "./middlewares/error.middleware";
+import swaggerUi from "swagger-ui-express";
+import { swaggerSpec } from "./docs/swagger";
 
 const app = express();
 
@@ -19,12 +21,13 @@ app.get("/ping", (_req, res) => {
   return res.status(200).send("pong");
 });
 
+app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
 app.use("/auth", authRoutes);
 app.use("/books", bookRoutes);
 app.use("/books-memory", memoryBookRoutes);
 app.use("/shelf", shelfRoutes);
 
 app.use(errorMiddleware);
-
 
 export default app;
