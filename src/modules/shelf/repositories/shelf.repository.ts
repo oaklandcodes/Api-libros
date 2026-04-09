@@ -1,0 +1,33 @@
+import { ReadingStatusDTO } from "../validators/shelf.schema";
+
+export type ShelfItem = {
+  bookId: string;
+  userId: string;
+  status: ReadingStatusDTO;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+export type ShelfListItem = {
+  status: ReadingStatusDTO;
+  createdAt: Date;
+  updatedAt: Date;
+  book: {
+    title: string;
+    author: string;
+    publisher: string;
+    year: number;
+    genre: string;
+  };
+};
+
+export interface IShelfRepository {
+  addBook(userId: string, bookId: string): Promise<ShelfItem>;
+  updateStatus(
+    userId: string,
+    bookId: string,
+    status: ReadingStatusDTO,
+  ): Promise<ShelfItem>;
+  findAllByUser(userId: string): Promise<ShelfListItem[]>;
+}
+
