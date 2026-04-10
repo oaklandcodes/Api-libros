@@ -100,6 +100,8 @@ Con el servidor levantado:
 
 - http://localhost:3001/docs
 
+![Swagger API Docs](./docs/swagger-screenshot.png)
+
 ## Flujo recomendado de uso
 
 1. Registrar o login para obtener token
