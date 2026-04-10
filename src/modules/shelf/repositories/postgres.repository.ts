@@ -62,6 +62,19 @@ export class PostgresShelfRepository implements IShelfRepository {
     };
   }
 
+  async deleteBook(userId: string, bookId: string): Promise<void> {
+    await this.db.userBook.delete({
+      where: {
+        userId_bookId: {
+          userId,
+          bookId
+        }
+      }
+    }).catch(() => {
+      throw new NotFoundError("El libro no esta en la estanteria del usuario");
+    });
+  }
+
   async findAllByUser(userId: string): Promise<ShelfListItem[]> {
     const shelfItems = await this.db.userBook.findMany({
       where: { userId },

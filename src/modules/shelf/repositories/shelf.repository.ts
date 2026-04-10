@@ -28,6 +28,7 @@ export interface IShelfRepository {
     bookId: string,
     status: ReadingStatusDTO,
   ): Promise<ShelfItem>;
+  deleteBook(userId: string, bookId: string): Promise<void>;
   findAllByUser(userId: string): Promise<ShelfListItem[]>;
 }
 

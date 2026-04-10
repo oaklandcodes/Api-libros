@@ -26,4 +26,8 @@ export class ShelfService {
   async getShelf(userId: string): Promise<ShelfListItem[]> {
     return this.repository.findAllByUser(userId);
   }
+
+  async removeBook(userId: string, bookId: string): Promise<void> {
+    return this.repository.deleteBook(userId, bookId);
+  }
 }

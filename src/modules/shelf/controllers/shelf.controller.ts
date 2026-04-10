@@ -39,6 +39,19 @@ export class ShelfController {
     }
   };
 
+  deleteBook = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    const { bookId } = req.params;
+    const safeBookId = Array.isArray(bookId) ? bookId[0] : bookId;
+
+    try {
+      const userId = this.getAuthenticatedUserId(req);
+      await this.shelfService.removeBook(userId, safeBookId);
+      res.status(204).send();
+    } catch (error) {
+      next(error);
+    }
+  };
+
   private getAuthenticatedUserId(req: Request): string {
     if (!req.user || typeof req.user === "string" || typeof req.user.sub !== "string") {
       throw new UnauthorizedError("Token invalido");

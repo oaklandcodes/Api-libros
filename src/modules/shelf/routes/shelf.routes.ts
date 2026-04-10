@@ -105,6 +105,33 @@ router.patch("/:bookId", shelfController.updateStatus);
 
 /**
  * @openapi
+ * /shelf/{bookId}:
+ *   delete:
+ *     tags:
+ *       - Shelf
+ *     summary: Elimina un libro de la estanteria del usuario
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: bookId
+ *         required: true
+ *         schema:
+ *           type: string
+ *           format: uuid
+ *         description: ID del libro a eliminar de la estanteria
+ *     responses:
+ *       204:
+ *         description: Libro eliminado de shelf
+ *       401:
+ *         description: Token invalido o ausente
+ *       404:
+ *         description: Libro no encontrado en la estanteria del usuario
+ */
+router.delete("/:bookId", shelfController.deleteBook);
+
+/**
+ * @openapi
  * /shelf:
  *   get:
  *     tags:
