@@ -39,6 +39,15 @@ export class BookController {
     }
   };
 
+  importBook = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    try {
+      const importedBook = await this.bookService.importBookFromExternal(req.body);
+      res.status(201).json(importedBook);
+    } catch (error) {
+      next(error);
+    }
+  };
+
   updateBook = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     const { id } = req.params;
     const bookId = Array.isArray(id) ? id[0] : id;

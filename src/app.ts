@@ -4,6 +4,7 @@ import morgan from "morgan";
 import authRoutes from "./modules/auth/routes/auth.routes";
 import bookRoutes from "./modules/books/routes/book.routes";
 import memoryBookRoutes from "./modules/books/routes/book.memory.routes";
+import externalBooksRoutes from "./modules/external/routes/external-books.routes";
 import shelfRoutes from "./modules/shelf/routes/shelf.routes";
 import { errorMiddleware } from "./middlewares/error.middleware";
 import swaggerUi from "swagger-ui-express";
@@ -26,6 +27,7 @@ app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use("/auth", authRoutes);
 app.use("/books", bookRoutes);
 app.use("/books-memory", memoryBookRoutes);
+app.use("/external", externalBooksRoutes);
 app.use("/shelf", shelfRoutes);
 
 app.use(errorMiddleware);
