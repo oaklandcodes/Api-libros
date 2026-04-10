@@ -31,6 +31,21 @@ export class MemoryBookRepository implements IBookRepository {
 		return book;
 	}
 
+	async findByTitleAuthorYear(title: string, author: string, year: number): Promise<Book | null> {
+		const normalizedTitle = title.trim().toLowerCase();
+		const normalizedAuthor = author.trim().toLowerCase();
+
+		const book = this.books.find((item) => {
+			return (
+				item.title.trim().toLowerCase() === normalizedTitle &&
+				item.author.trim().toLowerCase() === normalizedAuthor &&
+				item.year === year
+			);
+		});
+
+		return book ?? null;
+	}
+
 	async create(data: CreateBookDTO): Promise<Book> {
 		const newBook: Book = {
 			id: randomUUID(),

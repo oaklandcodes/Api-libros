@@ -64,6 +64,8 @@ router.post("/", requireAuth, bookController.createBook);
  *         description: Libro importado correctamente
  *       400:
  *         description: Datos invalidos
+ *       409:
+ *         description: El libro ya existe en la base de datos local
  *       401:
  *         description: Token invalido o ausente
  */

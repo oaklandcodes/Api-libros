@@ -7,6 +7,7 @@ export type BookFilters = {
 export interface IBookRepository {
   findAll(filters?: BookFilters): Promise<Book[]>;
   findById(id: string): Promise<Book>;
+  findByTitleAuthorYear(title: string, author: string, year: number): Promise<Book | null>;
   create(data: CreateBookDTO): Promise<Book>;
   update(id: string, data: UpdateBookDTO): Promise<Book>;
   delete(id: string): Promise<void>;

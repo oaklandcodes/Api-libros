@@ -48,6 +48,30 @@ export class PostgresBookRepository implements IBookRepository {
     };
   }
 
+  async findByTitleAuthorYear(title: string, author: string, year: number): Promise<Book | null> {
+    const book = await prisma.book.findFirst({
+      where: {
+        title: { equals: title, mode: "insensitive" },
+        author: { equals: author, mode: "insensitive" },
+        year
+      }
+    });
+
+    if (!book) {
+      return null;
+    }
+
+    return {
+      id: book.id,
+      title: book.title,
+      author: book.author,
+      publisher: book.publisher,
+      year: book.year,
+      genre: book.genre,
+      createdAt: book.createdAt
+    };
+  }
+
   async create(data: CreateBookDTO): Promise<Book> {
     const book = await prisma.book.create({ data });
 

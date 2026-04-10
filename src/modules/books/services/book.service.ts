@@ -1,4 +1,5 @@
 import { createBookSchema, CreateBookDTO, Book, updateBookSchema, UpdateBookDTO } from "../../../models/book.model";
+import { ConflictError } from "../../../errors/conflict.error";
 import { BookFilters, IBookRepository } from "../repositories/book.repository";
 import { ImportBookDTO, importBookSchema } from "../validators/book-import.schema";
 
@@ -42,6 +43,16 @@ export class BookService {
       year,
       genre
     });
+
+    const duplicatedBook = await this.repository.findByTitleAuthorYear(
+      normalizedData.title,
+      normalizedData.author,
+      normalizedData.year
+    );
+
+    if (duplicatedBook) {
+      throw new ConflictError("El libro ya existe en la base de datos local");
+    }
 
     return this.repository.create(normalizedData);
   }
