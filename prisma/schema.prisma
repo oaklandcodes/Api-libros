@@ -17,6 +17,12 @@ enum ReadingStatus {
   READ
 }
 
+enum ReviewVisibility {
+  PUBLIC
+  FRIENDS_ONLY
+  PRIVATE
+}
+
 model Book {
   id        String   @id @default(uuid()) @db.Uuid
   title     String
@@ -28,6 +34,7 @@ model Book {
   updatedAt DateTime @updatedAt
 
   userBooks UserBook[]
+  reviews   Review[]
 
   @@map("books")
 }
@@ -40,9 +47,56 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  userBooks UserBook[]
+  userBooks           UserBook[]
+  reviews             Review[]
+  friendships         Friendship[] @relation("UserFriendships")
+  friendOf            Friendship[] @relation("FriendFriendships")
+  sentInvites         FriendInvite[]
 
   @@map("users")
+}
+
+model Review {
+  id         String           @id @default(uuid()) @db.Uuid
+  rating     Int
+  text       String?
+  visibility ReviewVisibility @default(PUBLIC)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  userId String @db.Uuid
+  bookId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book   Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+  @@map("reviews")
+}
+
+model Friendship {
+  id        String   @id @default(uuid()) @db.Uuid
+  createdAt DateTime @default(now())
+
+  userId   String @db.Uuid
+  friendId String @db.Uuid
+  user     User   @relation("UserFriendships", fields: [userId], references: [id], onDelete: Cascade)
+  friend   User   @relation("FriendFriendships", fields: [friendId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, friendId])
+  @@map("friendships")
+}
+
+model FriendInvite {
+  id        String    @id @default(uuid()) @db.Uuid
+  token     String    @unique @default(uuid()) @db.Uuid
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  senderId String @db.Uuid
+  sender   User   @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  @@map("friend_invites")
 }
 
 model UserBook {

@@ -182,6 +182,32 @@ Para Postman/Insomnia usa:
 - npm run build
 - npm run start
 
+## Docker (paso a paso)
+
+### Paso 1: Dockerizar solo la API
+
+Se agregaron dos archivos base:
+
+- `Dockerfile`: define como construir y ejecutar la API dentro de un contenedor.
+- `.dockerignore`: evita copiar archivos innecesarios (ej. `node_modules`, `.git`, `dist`) para builds mas rapidos.
+
+Que hace el `Dockerfile` en este proyecto:
+
+1. usa imagen base `node:20-alpine`
+2. instala dependencias con `npm ci`
+3. genera cliente Prisma (`npx prisma generate`)
+4. compila TypeScript (`npm run build`)
+5. expone puerto `3000`
+6. arranca en modo produccion (`npm run start`)
+
+Comando para construir la imagen:
+
+```bash
+docker build -t api-libros .
+```
+
+En el siguiente paso conectaremos esta imagen con PostgreSQL usando docker-compose.
+
 ## Endpoints clave
 
 ### Health
