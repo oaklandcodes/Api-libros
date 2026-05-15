@@ -1,9 +1,10 @@
 import { z } from "zod";
 
-export const readingStatusSchema = z.enum(["TO_READ", "READING", "READ"]);
+export const readingStatusSchema = z.enum(["TO_READ", "READING", "READ", "ABANDONED"]);
 
 export const addShelfBookSchema = z.object({
-  bookId: z.string().uuid("El id del libro no es valido")
+  bookId: z.string().uuid("El id del libro no es valido"),
+  status: readingStatusSchema.optional().default("TO_READ"),
 });
 
 export const updateShelfStatusSchema = z.object({

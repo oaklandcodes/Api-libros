@@ -2,6 +2,9 @@ import { Book, CreateBookDTO, UpdateBookDTO } from "../../../models/book.model";
 
 export type BookFilters = {
   search?: string;
+  genre?: string;
+  excludeId?: string;
+  limit?: number;
 };
 
 export interface IBookRepository {

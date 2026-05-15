@@ -25,6 +25,18 @@ export interface BookReviewsSummary {
   totalReviews: number;
 }
 
+export interface ReviewBook {
+  id: string;
+  title: string;
+  author: string;
+  genre: string;
+  year: number;
+}
+
+export interface ReviewWithBook extends Review {
+  book: ReviewBook;
+}
+
 export interface IReviewRepository {
   upsert(
     userId: string,
@@ -33,6 +45,6 @@ export interface IReviewRepository {
   ): Promise<Review>;
   findByBook(bookId: string, viewerUserId?: string): Promise<BookReviewsSummary>;
   findOwnByBook(userId: string, bookId: string): Promise<Review | null>;
-  findByUser(userId: string): Promise<Review[]>;
+  findByUser(userId: string): Promise<ReviewWithBook[]>;
   delete(userId: string, bookId: string): Promise<void>;
 }

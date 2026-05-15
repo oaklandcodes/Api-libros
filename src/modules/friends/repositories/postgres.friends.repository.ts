@@ -91,14 +91,28 @@ export class PostgresFriendsRepository implements IFriendsRepository {
   async findFriends(userId: string): Promise<FriendSummary[]> {
     const friendships = await prisma.friendship.findMany({
       where: { userId },
-      include: { friend: { select: { id: true, name: true, createdAt: true } } },
+      include: {
+        friend: {
+          select: {
+            id: true,
+            name: true,
+            createdAt: true,
+            userBooks: {
+              where: { status: 'READING' },
+              select: { book: { select: { title: true, author: true } } },
+              take: 1,
+            },
+          },
+        },
+      },
       orderBy: { createdAt: "desc" },
     });
 
-    return friendships.map((f: { friend: { id: string; name: string }; createdAt: Date }) => ({
+    return friendships.map((f: { friend: { id: string; name: string; userBooks: { book: { title: string; author: string } }[] }; createdAt: Date }) => ({
       id: f.friend.id,
       name: f.friend.name,
       createdAt: f.createdAt,
+      currentlyReading: f.friend.userBooks[0]?.book ?? undefined,
     }));
   }
 

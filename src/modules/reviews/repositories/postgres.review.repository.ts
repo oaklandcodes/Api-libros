@@ -5,6 +5,7 @@ import {
   IReviewRepository,
   Review,
   ReviewWithAuthor,
+  ReviewWithBook,
 } from "./review.repository";
 
 type VisibilityString = "PUBLIC" | "FRIENDS_ONLY" | "PRIVATE";
@@ -105,12 +106,16 @@ export class PostgresReviewRepository implements IReviewRepository {
     return review ? this.mapReview(review) : null;
   }
 
-  async findByUser(userId: string): Promise<Review[]> {
+  async findByUser(userId: string): Promise<ReviewWithBook[]> {
     const reviews = await prisma.review.findMany({
       where: { userId },
+      include: { book: { select: { id: true, title: true, author: true, genre: true, year: true } } },
       orderBy: { createdAt: "desc" },
     });
-    return reviews.map((r: Parameters<typeof this.mapReview>[0]) => this.mapReview(r));
+    return reviews.map((r: Parameters<typeof this.mapReview>[0] & { book: { id: string; title: string; author: string; genre: string; year: number } }) => ({
+      ...this.mapReview(r),
+      book: { id: r.book.id, title: r.book.title, author: r.book.author, genre: r.book.genre, year: r.book.year },
+    }));
   }
 
   async delete(userId: string, bookId: string): Promise<void> {

@@ -37,11 +37,13 @@ export class BookService {
     const year = validData.year ?? this.parsePublishedYear(validData.publishedDate) ?? new Date().getFullYear();
 
     const normalizedData: CreateBookDTO = createBookSchema.parse({
-      title: validData.title,
+      title:       validData.title,
       author,
       publisher,
       year,
-      genre
+      genre,
+      description: validData.description ?? null,
+      pageCount:   validData.pageCount ?? null,
     });
 
     const duplicatedBook = await this.repository.findByTitleAuthorYear(
@@ -51,7 +53,7 @@ export class BookService {
     );
 
     if (duplicatedBook) {
-      throw new ConflictError("El libro ya existe en la base de datos local");
+      return duplicatedBook;
     }
 
     return this.repository.create(normalizedData);

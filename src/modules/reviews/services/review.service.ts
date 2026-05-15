@@ -1,6 +1,6 @@
 import { NotFoundError } from "../../../errors/not-found.error";
 import { UnauthorizedError } from "../../../errors/unauthorized.error";
-import { BookReviewsSummary, IReviewRepository, Review } from "../repositories/review.repository";
+import { BookReviewsSummary, IReviewRepository, Review, ReviewWithBook } from "../repositories/review.repository";
 import { upsertReviewSchema, UpsertReviewDTO } from "../validators/review.schema";
 
 export class ReviewService {
@@ -15,7 +15,7 @@ export class ReviewService {
     return this.repository.findByBook(bookId, viewerUserId);
   }
 
-  async getMyReviews(userId: string): Promise<Review[]> {
+  async getMyReviews(userId: string): Promise<ReviewWithBook[]> {
     return this.repository.findByUser(userId);
   }
 

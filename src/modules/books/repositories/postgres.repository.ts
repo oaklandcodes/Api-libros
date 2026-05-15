@@ -5,28 +5,35 @@ import { NotFoundError } from "../../../errors/not-found.error";
 
 export class PostgresBookRepository implements IBookRepository {
   async findAll(filters?: BookFilters): Promise<Book[]> {
-    const search = filters?.search?.trim();
+    const search    = filters?.search?.trim();
+    const genre     = filters?.genre?.trim();
+    const excludeId = filters?.excludeId;
 
     const books = await prisma.book.findMany({
-      where: search
-        ? {
-            OR: [
-              { title: { contains: search, mode: "insensitive" } },
-              { author: { contains: search, mode: "insensitive" } }
-            ]
-          }
-        : undefined,
-      orderBy: { createdAt: "desc" }
+      where: {
+        ...(search ? {
+          OR: [
+            { title:  { contains: search, mode: "insensitive" } },
+            { author: { contains: search, mode: "insensitive" } },
+          ],
+        } : {}),
+        ...(genre     ? { genre: { equals: genre, mode: "insensitive" } } : {}),
+        ...(excludeId ? { id: { not: excludeId } }                        : {}),
+      },
+      orderBy: { createdAt: "desc" },
+      take: filters?.limit ?? undefined,
     });
 
     return books.map((book) => ({
-      id: book.id,
-      title: book.title,
-      author: book.author,
-      publisher: book.publisher,
-      year: book.year,
-      genre: book.genre,
-      createdAt: book.createdAt
+      id:          book.id,
+      title:       book.title,
+      author:      book.author,
+      publisher:   book.publisher,
+      year:        book.year,
+      genre:       book.genre,
+      description: book.description,
+      pageCount:   book.pageCount,
+      createdAt:   book.createdAt,
     }));
   }
 
@@ -38,13 +45,15 @@ export class PostgresBookRepository implements IBookRepository {
     }
 
     return {
-      id: book.id,
-      title: book.title,
-      author: book.author,
-      publisher: book.publisher,
-      year: book.year,
-      genre: book.genre,
-      createdAt: book.createdAt
+      id:          book.id,
+      title:       book.title,
+      author:      book.author,
+      publisher:   book.publisher,
+      year:        book.year,
+      genre:       book.genre,
+      description: book.description,
+      pageCount:   book.pageCount,
+      createdAt:   book.createdAt,
     };
   }
 
@@ -62,13 +71,15 @@ export class PostgresBookRepository implements IBookRepository {
     }
 
     return {
-      id: book.id,
-      title: book.title,
-      author: book.author,
-      publisher: book.publisher,
-      year: book.year,
-      genre: book.genre,
-      createdAt: book.createdAt
+      id:          book.id,
+      title:       book.title,
+      author:      book.author,
+      publisher:   book.publisher,
+      year:        book.year,
+      genre:       book.genre,
+      description: book.description,
+      pageCount:   book.pageCount,
+      createdAt:   book.createdAt,
     };
   }
 
@@ -76,31 +87,32 @@ export class PostgresBookRepository implements IBookRepository {
     const book = await prisma.book.create({ data });
 
     return {
-      id: book.id,
-      title: book.title,
-      author: book.author,
-      publisher: book.publisher,
-      year: book.year,
-      genre: book.genre,
-      createdAt: book.createdAt
+      id:          book.id,
+      title:       book.title,
+      author:      book.author,
+      publisher:   book.publisher,
+      year:        book.year,
+      genre:       book.genre,
+      description: book.description,
+      pageCount:   book.pageCount,
+      createdAt:   book.createdAt,
     };
   }
 
   async update(id: string, data: UpdateBookDTO): Promise<Book> {
     try {
-      const book = await prisma.book.update({
-        where: { id },
-        data
-      });
+      const book = await prisma.book.update({ where: { id }, data });
 
       return {
-        id: book.id,
-        title: book.title,
-        author: book.author,
-        publisher: book.publisher,
-        year: book.year,
-        genre: book.genre,
-        createdAt: book.createdAt
+        id:          book.id,
+        title:       book.title,
+        author:      book.author,
+        publisher:   book.publisher,
+        year:        book.year,
+        genre:       book.genre,
+        description: book.description,
+        pageCount:   book.pageCount,
+        createdAt:   book.createdAt,
       };
     } catch {
       throw new NotFoundError(`Libro con id ${id} no encontrado`);

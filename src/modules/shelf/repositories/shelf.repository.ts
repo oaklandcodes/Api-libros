@@ -9,10 +9,12 @@ export type ShelfItem = {
 };
 
 export type ShelfListItem = {
+  bookId: string;
   status: ReadingStatusDTO;
   createdAt: Date;
   updatedAt: Date;
   book: {
+    id: string;
     title: string;
     author: string;
     publisher: string;
@@ -22,7 +24,7 @@ export type ShelfListItem = {
 };
 
 export interface IShelfRepository {
-  addBook(userId: string, bookId: string): Promise<ShelfItem>;
+  addBook(userId: string, bookId: string, status?: ReadingStatusDTO): Promise<ShelfItem>;
   updateStatus(
     userId: string,
     bookId: string,

@@ -10,8 +10,11 @@ export class BookController {
 
   getAll = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const search = typeof req.query.search === "string" ? req.query.search : undefined;
-      const filters: BookFilters = { search };
+      const search    = typeof req.query.search    === "string" ? req.query.search    : undefined;
+      const genre     = typeof req.query.genre     === "string" ? req.query.genre     : undefined;
+      const excludeId = typeof req.query.excludeId === "string" ? req.query.excludeId : undefined;
+      const limit     = typeof req.query.limit     === "string" ? parseInt(req.query.limit, 10) || undefined : undefined;
+      const filters: BookFilters = { search, genre, excludeId, limit };
       const books = await this.bookService.getAllBooks(filters);
       res.json(books);
     } catch (error) {

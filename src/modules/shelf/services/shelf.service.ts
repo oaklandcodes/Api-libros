@@ -15,7 +15,7 @@ export class ShelfService {
 
   async addBook(userId: string, data: unknown): Promise<ShelfItem> {
     const validData: AddShelfBookDTO = addShelfBookSchema.parse(data);
-    return this.repository.addBook(userId, validData.bookId);
+    return this.repository.addBook(userId, validData.bookId, validData.status);
   }
 
   async updateStatus(userId: string, bookId: string, data: unknown): Promise<ShelfItem> {

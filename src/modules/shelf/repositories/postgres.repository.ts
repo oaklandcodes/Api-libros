@@ -10,19 +10,11 @@ import { ReadingStatusDTO } from "../validators/shelf.schema";
 export class PostgresShelfRepository implements IShelfRepository {
   constructor(private readonly db = prisma) {}
 
-  async addBook(userId: string, bookId: string): Promise<ShelfItem> {
+  async addBook(userId: string, bookId: string, status: ReadingStatusDTO = "TO_READ"): Promise<ShelfItem> {
     const shelfItem = await this.db.userBook.upsert({
-      where: {
-        userId_bookId: {
-          userId,
-          bookId
-        }
-      },
-      create: {
-        userId,
-        bookId
-      },
-      update: {}
+      where:  { userId_bookId: { userId, bookId } },
+      create: { userId, bookId, status },
+      update: { status },
     });
 
     return {
@@ -87,10 +79,12 @@ export class PostgresShelfRepository implements IShelfRepository {
     });
 
     return shelfItems.map((item: (typeof shelfItems)[number]) => ({
+      bookId: item.bookId,
       status: item.status as ReadingStatusDTO,
       createdAt: item.createdAt,
       updatedAt: item.updatedAt,
       book: {
+        id: item.book.id,
         title: item.book.title,
         author: item.book.author,
         publisher: item.book.publisher,

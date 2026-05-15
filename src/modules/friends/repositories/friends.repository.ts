@@ -2,6 +2,7 @@ export interface FriendSummary {
   id: string;
   name: string;
   createdAt: Date;
+  currentlyReading?: { title: string; author: string };
 }
 
 export interface InviteInfo {
