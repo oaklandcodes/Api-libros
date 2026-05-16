@@ -1,3 +1,4 @@
+import { Feeling } from "@prisma/client";
 import { NotFoundError } from "../../../errors/not-found.error";
 import { prisma } from "../../../lib/prisma";
 import {
@@ -14,7 +15,7 @@ export class PostgresReviewRepository implements IReviewRepository {
   async upsert(
     userId: string,
     bookId: string,
-    data: { rating: number; text?: string; visibility: string }
+    data: { rating: number; text?: string; feeling?: string; visibility: string }
   ): Promise<Review> {
     const review = await prisma.review.upsert({
       where: { userId_bookId: { userId, bookId } },
@@ -23,11 +24,13 @@ export class PostgresReviewRepository implements IReviewRepository {
         bookId,
         rating: data.rating,
         text: data.text ?? null,
+        feeling: (data.feeling as Feeling | undefined) ?? null,
         visibility: data.visibility as VisibilityString,
       },
       update: {
         rating: data.rating,
         text: data.text ?? null,
+        feeling: (data.feeling as Feeling | undefined) ?? null,
         visibility: data.visibility as VisibilityString,
       },
     });
@@ -72,6 +75,7 @@ export class PostgresReviewRepository implements IReviewRepository {
         id: string;
         rating: number;
         text: string | null;
+        feeling?: string | null;
         visibility: string;
         userId: string;
         bookId: string;
@@ -112,7 +116,7 @@ export class PostgresReviewRepository implements IReviewRepository {
       include: { book: { select: { id: true, title: true, author: true, genre: true, year: true } } },
       orderBy: { createdAt: "desc" },
     });
-    return reviews.map((r: Parameters<typeof this.mapReview>[0] & { book: { id: string; title: string; author: string; genre: string; year: number } }) => ({
+    return reviews.map((r: Parameters<typeof this.mapReview>[0] & { feeling?: string | null; book: { id: string; title: string; author: string; genre: string; year: number } }) => ({
       ...this.mapReview(r),
       book: { id: r.book.id, title: r.book.title, author: r.book.author, genre: r.book.genre, year: r.book.year },
     }));
@@ -132,6 +136,7 @@ export class PostgresReviewRepository implements IReviewRepository {
     id: string;
     rating: number;
     text: string | null;
+    feeling?: string | null;
     visibility: string;
     userId: string;
     bookId: string;
@@ -142,6 +147,7 @@ export class PostgresReviewRepository implements IReviewRepository {
       id: r.id,
       rating: r.rating,
       text: r.text,
+      feeling: r.feeling ?? null,
       visibility: r.visibility as VisibilityString,
       userId: r.userId,
       bookId: r.bookId,

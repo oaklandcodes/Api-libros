@@ -36,9 +36,9 @@ type GoogleBooksResponse = {
 export class GoogleBooksService {
   async searchBooks(query: string): Promise<ExternalBookItem[]> {
     const baseParams = new URLSearchParams({
-      q:          query,
-      printType:  "books",   // exclude magazines, periodicals, government records
-      maxResults: "40",      // fetch more to absorb post-filter losses
+      q:          `subject:"${query}"`,
+      printType:  "books",
+      maxResults: "40",
       orderBy:    "relevance",
     });
 
@@ -47,11 +47,13 @@ export class GoogleBooksService {
     return (data.items ?? [])
       .filter((item) => {
         const v = item.volumeInfo;
-        if (!item.id || !v?.title) return false;
-        if (!v.authors?.length)   return false;  // no author → likely official doc
+        if (!item.id || !v?.title)  return false;
+        if (!v.authors?.length)     return false;  // no author → likely official doc
+        if (!v.description?.trim()) return false;  // no description → obscure/gov record
         const hasCover = Boolean(v.imageLinks?.thumbnail ?? v.imageLinks?.smallThumbnail);
-        if (!hasCover)             return false;  // no cover → poor-quality record
-        if (v.pageCount != null && v.pageCount < 10) return false; // exclude micro-docs
+        if (!hasCover)              return false;  // no cover → poor-quality record
+        if (v.pageCount != null && v.pageCount < 50) return false;  // exclude short docs / catalogs
+        if ((v.description?.length ?? 0) < 120)    return false;  // exclude catalog abstracts
         return true;
       })
       .slice(0, 20)

@@ -7,6 +7,7 @@ export interface Review {
   id: string;
   rating: number;
   text: string | null;
+  feeling: string | null;
   visibility: "PUBLIC" | "FRIENDS_ONLY" | "PRIVATE";
   userId: string;
   bookId: string;
@@ -41,7 +42,7 @@ export interface IReviewRepository {
   upsert(
     userId: string,
     bookId: string,
-    data: { rating: number; text?: string; visibility: string }
+    data: { rating: number; text?: string; feeling?: string; visibility: string }
   ): Promise<Review>;
   findByBook(bookId: string, viewerUserId?: string): Promise<BookReviewsSummary>;
   findOwnByBook(userId: string, bookId: string): Promise<Review | null>;
